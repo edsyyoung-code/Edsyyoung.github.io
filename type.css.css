@@ -1,0 +1,651 @@
+/* Defines global color tokens, typography variables, and spacing scales */
+:root {
+  --bg-obsidian: #04070d; /* Deepest pitch-black background base */
+  --bg-midnight: #091122; /* Rich midnight navy surface tone */
+  --bg-card: rgba(11, 20, 38, 0.72); /* Translucent dark slate-blue card fill */
+  --blue-electric: #38bdf8; /* Vibrant new-age cyan-blue highlight */
+  --blue-cobalt: #1d4ed8; /* Deep royal blue structural accent */
+  --blue-glow: rgba(56, 189, 248, 0.22); /* Soft luminous blue shadow glow */
+  --rustic-amber: #d97706; /* Warm lantern amber rustic contrast */
+  --rustic-parchment: #f3efe6; /* Warm off-white parchment text color */
+  --text-muted: #94a3b8; /* Cool slate-gray secondary text */
+  --border-subtle: rgba(148, 163, 184, 0.16); /* Hairline glass-metal border */
+  --border-accent: rgba(56, 189, 248, 0.42); /* Highlighted cyan border */
+  --font-serif: 'Cormorant Garamond', Georgia, serif; /* Classic rustic editorial serif */
+  --font-sans: 'Plus Jakarta Sans', sans-serif; /* Clean contemporary body sans-serif */
+  --font-mono: 'JetBrains Mono', monospace; /* Precision new-age monospace */
+}
+
+/* Resets default browser margins, paddings, and sets border-box sizing */
+*, *::before, *::after {
+  box-sizing: border-box; /* Includes padding and borders inside element dimensions */
+  margin: 0; /* Removes default outer spacing */
+  padding: 0; /* Removes default inner spacing */
+}
+
+/* Enables smooth anchor scrolling and configures base page colors */
+html {
+  scroll-behavior: smooth; /* Animates jumps between navigation links */
+  background-color: var(--bg-obsidian); /* Sets deep black base background */
+  color: var(--rustic-parchment); /* Sets warm parchment default text color */
+  font-family: var(--font-sans); /* Applies clean sans-serif font globally */
+  line-height: 1.65; /* Sets comfortable reading line height */
+}
+
+/* Prevents horizontal overflow and positions ambient decorative layers */
+body {
+  position: relative; /* Establishes positioning context for overlays */
+  overflow-x: hidden; /* Prevents accidental horizontal scrollbars */
+  min-height: 100vh; /* Ensures body fills at least the full viewport height */
+  background: radial-gradient(circle at 18% 12%, #0c1b3a 0%, var(--bg-obsidian) 55%); /* Subtle midnight-to-black gradient */
+}
+
+/* Adds a tactile rustic grain texture across the viewport */
+.grain-overlay {
+  position: fixed; /* Keeps texture pinned across the screen */
+  inset: 0; /* Stretches overlay to all four viewport edges */
+  pointer-events: none; /* Allows clicks to pass right through */
+  z-index: 50; /* Sits subtly above page sections */
+  opacity: 0.04; /* Keeps texture faint and refined */
+  background-image: radial-gradient(#f3efe6 0.75px, transparent 0.75px); /* Creates fine organic stipple pattern */
+  background-size: 18px 18px; /* Sets spacing of the stipple grain */
+}
+
+/* Base styling for large ambient blue light orbs */
+.ambient-glow {
+  position: fixed; /* Fixes orbs in background space */
+  width: 480px; /* Sets orb width */
+  height: 480px; /* Sets orb height */
+  border-radius: 50%; /* Shapes element into a circle */
+  filter: blur(130px); /* Diffuses color into a soft atmospheric glow */
+  pointer-events: none; /* Prevents interference with mouse events */
+  z-index: -1; /* Places glow behind all content */
+}
+
+/* Positions the top-left electric blue glow orb */
+.glow-top {
+  top: -140px; /* Offsets orb above top edge */
+  left: -120px; /* Offsets orb past left edge */
+  background: rgba(56, 189, 248, 0.16); /* Soft cyan-blue light */
+}
+
+/* Positions the bottom-right cobalt blue glow orb */
+.glow-bottom {
+  bottom: -160px; /* Offsets orb below bottom edge */
+  right: -100px; /* Offsets orb past right edge */
+  background: rgba(29, 78, 216, 0.22); /* Deep royal blue light */
+}
+
+/* Constrains content width and provides responsive side padding */
+.container {
+  width: 100%; /* Fills available width up to max-width */
+  max-width: 1120px; /* Caps layout width on large screens */
+  margin: 0 auto; /* Centers container horizontally */
+  padding: 0 1.5rem; /* Adds left and right breathing room */
+}
+
+/* Sticky frosted-glass header bar */
+.site-header {
+  position: sticky; /* Sticks header to top on scroll */
+  top: 0; /* Aligns to top edge of viewport */
+  z-index: 40; /* Keeps header above scrolling sections */
+  background: rgba(4, 7, 13, 0.82); /* Semi-transparent black backdrop */
+  backdrop-filter: blur(12px); /* Applies frosted glass blur behind header */
+  border-bottom: 1px solid var(--border-subtle); /* Subtle bottom divider line */
+}
+
+/* Flex container aligning logo and navigation links */
+.nav-wrapper {
+  display: flex; /* Enables horizontal flexbox layout */
+  align-items: center; /* Vertically centers header items */
+  justify-content: space-between; /* Pushes brand left and links right */
+  height: 4.5rem; /* Sets fixed header height */
+}
+
+/* Styles the brand logo link */
+.brand-mark {
+  display: inline-flex; /* Aligns dot and text horizontally */
+  align-items: center; /* Vertically centers dot with text */
+  gap: 0.65rem; /* Space between dot and text */
+  text-decoration: none; /* Removes default link underline */
+  color: var(--rustic-parchment); /* Sets warm parchment text color */
+  font-family: var(--font-mono); /* Uses futuristic monospace font */
+  font-size: 0.85rem; /* Sets crisp small label size */
+  letter-spacing: 0.08em; /* Adds wide technical letter spacing */
+}
+
+/* Glowing cyan indicator dot inside the brand mark */
+.brand-dot {
+  width: 9px; /* Dot width */
+  height: 9px; /* Dot height */
+  border-radius: 50%; /* Makes dot circular */
+  background-color: var(--blue-electric); /* Bright cyan fill */
+  box-shadow: 0 0 12px var(--blue-electric); /* Neon blue outer glow */
+}
+
+/* Container for navigation anchor links */
+.nav-links {
+  display: flex; /* Aligns links in a horizontal row */
+  gap: 2rem; /* Spacing between navigation items */
+}
+
+/* Individual navigation link styling */
+.nav-links a {
+  color: var(--text-muted); /* Muted slate text color */
+  text-decoration: none; /* Removes underline */
+  font-size: 0.92rem; /* Clean readable font size */
+  font-weight: 500; /* Medium font weight */
+  transition: color 0.25s ease; /* Smooth color transition on hover */
+}
+
+/* Highlights navigation link on hover */
+.nav-links a:hover {
+  color: var(--blue-electric); /* Switches to electric cyan on hover */
+}
+
+/* Hero section vertical spacing */
+.hero-section {
+  padding: 5.5rem 0 4.5rem; /* Generous top and bottom padding */
+}
+
+/* Two-column grid layout for hero text and astrolabe visual */
+.hero-grid {
+  display: grid; /* Activates CSS Grid */
+  grid-template-columns: 1.15fr 0.85fr; /* Gives text slightly more width than visual */
+  align-items: center; /* Vertically centers columns */
+  gap: 3.5rem; /* Space between columns */
+}
+
+/* Rustic-meets-futuristic pill badge above main headline */
+.eyebrow-tag {
+  display: inline-flex; /* Wraps tightly around badge content */
+  align-items: center; /* Centers star icon and text */
+  gap: 0.5rem; /* Space between star and text */
+  padding: 0.4rem 0.9rem; /* Inner pill padding */
+  border-radius: 999px; /* Full pill rounding */
+  background: rgba(29, 78, 216, 0.16); /* Subtle cobalt tint */
+  border: 1px solid rgba(56, 189, 248, 0.3); /* Fine cyan border */
+  font-family: var(--font-mono); /* Monospace font for modern contrast */
+  font-size: 0.78rem; /* Compact badge text size */
+  color: var(--blue-electric); /* Electric blue text color */
+  margin-bottom: 1.4rem; /* Spacing below badge */
+}
+
+/* Warm rustic amber star accent inside badge */
+.amber-spark {
+  color: var(--rustic-amber); /* Warm lantern amber color */
+}
+
+/* Main rustic editorial serif headline */
+.hero-title {
+  font-family: var(--font-serif); /* Uses Cormorant Garamond serif */
+  font-size: clamp(2.6rem, 5vw, 4.1rem); /* Fluid responsive font sizing */
+  font-weight: 700; /* Bold serif weight */
+  line-height: 1.12; /* Tight, impactful display line height */
+  letter-spacing: -0.01em; /* Subtle editorial tightening */
+  margin-bottom: 1.35rem; /* Space below headline */
+}
+
+/* Electric blue to warm parchment gradient text highlight */
+.text-gradient {
+  background: linear-gradient(120deg, var(--blue-electric), #93c5fd, var(--rustic-amber)); /* Cyan-to-amber gradient */
+  -webkit-background-clip: text; /* Clips background gradient to text glyphs */
+  -webkit-text-fill-color: transparent; /* Reveals gradient through text */
+}
+
+/* Italicized serif emphasis */
+.text-italic {
+  font-style: italic; /* Applies classic serif italic style */
+  font-weight: 600; /* Slightly softer weight for italic balance */
+  color: #e0f2fe; /* Pale ice-blue tint */
+}
+
+/* Hero lead paragraph styling */
+.hero-subtitle {
+  font-size: 1.12rem; /* Slightly enlarged readable lead size */
+  color: var(--text-muted); /* Muted slate color */
+  max-width: 52ch; /* Caps line length for optimal readability */
+  margin-bottom: 2.1rem; /* Space before action buttons */
+}
+
+/* Flex container for hero CTA buttons */
+.hero-actions {
+  display: flex; /* Places buttons side by side */
+  flex-wrap: wrap; /* Wraps buttons cleanly on narrow screens */
+  gap: 1rem; /* Space between buttons */
+}
+
+/* Shared base button styles */
+.btn {
+  display: inline-flex; /* Centers button label */
+  align-items: center; /* Vertically centers label */
+  justify-content: center; /* Horizontally centers label */
+  padding: 0.85rem 1.55rem; /* Comfortable button padding */
+  border-radius: 8px; /* Slightly squared rustic-modern corners */
+  font-size: 0.94rem; /* Crisp button label size */
+  font-weight: 600; /* Semi-bold label weight */
+  text-decoration: none; /* Removes anchor underline */
+  cursor: pointer; /* Shows pointer hand on hover */
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease; /* Smooth hover micro-interactions */
+  border: 1px solid transparent; /* Reserves border space */
+}
+
+/* Primary glowing electric-blue button */
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #1d4ed8); /* Rich sky-to-cobalt blue gradient */
+  color: #ffffff; /* Pure white high-contrast text */
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.32); /* Ambient blue elevation glow */
+}
+
+/* Hover lift effect for primary button */
+.btn-primary:hover {
+  transform: translateY(-2px); /* Subtle upward lift */
+  box-shadow: 0 12px 28px rgba(56, 189, 248, 0.42); /* Intensifies blue glow */
+}
+
+/* Secondary translucent slate-blue button */
+.btn-secondary {
+  background: rgba(15, 23, 42, 0.75); /* Dark translucent slate fill */
+  color: var(--rustic-parchment); /* Warm parchment label */
+  border-color: var(--border-accent); /* Crisp cyan hairline border */
+}
+
+/* Hover state for secondary button */
+.btn-secondary:hover {
+  background: rgba(30, 58, 138, 0.35); /* Deepens blue tint on hover */
+  transform: translateY(-2px); /* Subtle upward lift */
+}
+
+/* Utility class making form submit button span full width */
+.full-width {
+  width: 100%; /* Expands button to 100% of container */
+}
+
+/* Card housing the rustic-new-age SVG astrolabe */
+.astrolabe-card {
+  background: linear-gradient(160deg, rgba(13, 25, 48, 0.85), rgba(4, 7, 13, 0.95)); /* Deep midnight-to-black card gradient */
+  border: 1px solid var(--border-subtle); /* Subtle structural border */
+  border-radius: 16px; /* Smooth rounded corners */
+  padding: 1.5rem; /* Inner card padding */
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06); /* Deep shadow with top glass highlight */
+  position: relative; /* Positions internal elements */
+}
+
+/* Responsive sizing for the astrolabe SVG */
+.astrolabe-svg {
+  width: 100%; /* Scales SVG to fit card width */
+  height: auto; /* Preserves square aspect ratio */
+  display: block; /* Removes inline bottom whitespace */
+}
+
+/* Slow ambient rotation animation for outer SVG ring */
+.spin-slow {
+  transform-origin: 200px 200px; /* Rotates around exact SVG center */
+  animation: rotateSlow 48s linear infinite; /* Continuous 48-second full rotation */
+}
+
+/* Keyframes defining full 360-degree rotation */
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); } /* Starting angle */
+  to { transform: rotate(360deg); } /* Full circle ending angle */
+}
+
+/* Smooth transition for interactive compass needle rotation */
+.compass-needle {
+  transform-origin: 200px 200px; /* Pivots around center pin */
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); /* Fluid damped needle movement */
+}
+
+/* Caption bar beneath the SVG artwork */
+.astrolabe-caption {
+  display: flex; /* Aligns label and hint horizontally */
+  justify-content: space-between; /* Pushes items to opposite ends */
+  align-items: center; /* Vertically centers text */
+  margin-top: 0.85rem; /* Space above caption */
+  padding-top: 0.85rem; /* Inner top padding */
+  border-top: 1px solid var(--border-subtle); /* Hairline divider */
+  font-size: 0.75rem; /* Compact caption size */
+}
+
+/* Monospace technical label styling */
+.mono-label {
+  font-family: var(--font-mono); /* Uses JetBrains Mono */
+  color: var(--blue-electric); /* Cyan accent color */
+  letter-spacing: 0.06em; /* Wide technical tracking */
+}
+
+/* Muted user interaction hint */
+.caption-hint {
+  color: var(--text-muted); /* Soft slate color */
+  font-style: italic; /* Italicized hint */
+}
+
+/* Shared vertical spacing for content sections */
+.manifesto-section, .craft-section, .connect-section {
+  padding: 5rem 0; /* Consistent top and bottom section padding */
+  border-top: 1px solid var(--border-subtle); /* Subtle horizontal divider between sections */
+}
+
+/* Section title header block */
+.section-header {
+  margin-bottom: 2.75rem; /* Space below section header */
+}
+
+/* Monospace numbered section kicker */
+.section-kicker {
+  display: block; /* Places kicker on its own line */
+  font-family: var(--font-mono); /* Technical monospace font */
+  font-size: 0.8rem; /* Small crisp size */
+  color: var(--rustic-amber); /* Warm amber contrast against dark blue */
+  letter-spacing: 0.1em; /* Wide tracking */
+  margin-bottom: 0.5rem; /* Space between kicker and heading */
+}
+
+/* Rustic serif section heading */
+.section-title {
+  font-family: var(--font-serif); /* Cormorant Garamond serif */
+  font-size: clamp(2rem, 3.6vw, 2.85rem); /* Responsive section title size */
+  font-weight: 700; /* Bold editorial weight */
+  line-height: 1.18; /* Clean heading line height */
+  margin-bottom: 0.65rem; /* Space below heading */
+}
+
+/* Section subtitle description */
+.section-desc {
+  color: var(--text-muted); /* Muted slate text */
+  max-width: 60ch; /* Limits line width for readability */
+}
+
+/* Two-column grid for interactive paragraph and spotlight panel */
+.manifesto-layout {
+  display: grid; /* Activates CSS Grid */
+  grid-template-columns: 1.25fr 0.85fr; /* Gives paragraph wider column */
+  gap: 2.5rem; /* Space between quote and spotlight card */
+  align-items: start; /* Aligns both columns at the top */
+}
+
+/* Styling for the personal manifesto blockquote */
+.manifesto-quote {
+  background: var(--bg-card); /* Translucent midnight-blue fill */
+  border: 1px solid var(--border-subtle); /* Subtle glass border */
+  border-left: 3px solid var(--rustic-amber); /* Warm rustic amber left accent bar */
+  border-radius: 12px; /* Rounded card corners */
+  padding: 2.25rem; /* Generous inner cushion */
+  font-family: var(--font-serif); /* Editorial serif font for personal statement */
+  font-size: clamp(1.35rem, 2.2vw, 1.68rem); /* Large expressive reading size */
+  line-height: 1.65; /* Generous line spacing for clickable phrases */
+  color: var(--rustic-parchment); /* Warm parchment ink color */
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); /* Soft ambient shadow */
+}
+
+/* Interactive underlined phrase buttons inside the paragraph */
+.trait-trigger {
+  background: rgba(56, 189, 248, 0.08); /* Faint cyan highlight pill */
+  border: none; /* Removes default button border */
+  border-bottom: 2px dashed var(--blue-electric); /* Futuristic dashed cyan underline */
+  color: #e0f2fe; /* Bright ice-blue text */
+  font-family: inherit; /* Inherits serif font seamlessly */
+  font-size: inherit; /* Inherits exact paragraph font size */
+  font-weight: 700; /* Bold weight for interactive affordance */
+  padding: 0.05rem 0.3rem; /* Subtle horizontal padding */
+  border-radius: 4px; /* Soft corner radius */
+  cursor: pointer; /* Pointer cursor indicating clickability */
+  transition: all 0.22s ease; /* Smooth state transitions */
+}
+
+/* Hover and active states for highlighted trait phrases */
+.trait-trigger:hover, .trait-trigger.active {
+  background: rgba(56, 189, 248, 0.24); /* Stronger electric blue highlight */
+  border-bottom-style: solid; /* Changes dashed line to solid when active */
+  color: #ffffff; /* Pure white text contrast */
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.25); /* Subtle cyan glow */
+}
+
+/* Dynamic spotlight detail card beside the manifesto */
+.trait-spotlight {
+  background: linear-gradient(155deg, rgba(14, 28, 54, 0.9), rgba(6, 11, 22, 0.95)); /* Rich cobalt-to-black gradient */
+  border: 1px solid var(--border-accent); /* Glowing cyan border */
+  border-radius: 12px; /* Rounded corners */
+  padding: 2rem; /* Inner card padding */
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.55); /* Elevated shadow */
+  transition: opacity 0.2s ease, transform 0.2s ease; /* Smooth update transition */
+}
+
+/* Top row inside the spotlight card */
+.spotlight-meta {
+  display: flex; /* Aligns index and category badge */
+  justify-content: space-between; /* Pushes elements to opposite edges */
+  align-items: center; /* Vertically centers items */
+  margin-bottom: 1rem; /* Space below metadata row */
+}
+
+/* Pillar index text */
+.spotlight-index {
+  font-family: var(--font-mono); /* Monospace font */
+  font-size: 0.78rem; /* Compact label size */
+  color: var(--blue-electric); /* Cyan highlight */
+}
+
+/* Category badge inside spotlight card */
+.spotlight-badge {
+  font-family: var(--font-mono); /* Monospace font */
+  font-size: 0.72rem; /* Small tag size */
+  padding: 0.2rem 0.6rem; /* Compact pill padding */
+  border-radius: 999px; /* Full pill rounding */
+  background: rgba(217, 119, 6, 0.16); /* Warm amber tint */
+  color: #fbbf24; /* Golden amber text */
+  border: 1px solid rgba(217, 119, 6, 0.35); /* Amber hairline border */
+}
+
+/* Spotlight card heading */
+.spotlight-title {
+  font-family: var(--font-serif); /* Rustic serif title */
+  font-size: 1.65rem; /* Prominent heading size */
+  margin-bottom: 0.75rem; /* Space below title */
+  color: var(--rustic-parchment); /* Parchment text */
+}
+
+/* Spotlight card body explanation */
+.spotlight-body {
+  color: var(--text-muted); /* Soft slate reading color */
+  font-size: 0.98rem; /* Comfortable body size */
+  margin-bottom: 1.5rem; /* Space before footer motto */
+}
+
+/* Bottom motto area inside spotlight card */
+.spotlight-footer {
+  padding-top: 1rem; /* Inner top padding */
+  border-top: 1px solid var(--border-subtle); /* Subtle divider */
+  display: flex; /* Aligns amber accent bar and motto */
+  align-items: center; /* Vertically centers items */
+  gap: 0.75rem; /* Space between accent bar and quote */
+}
+
+/* Small rustic amber horizontal bar */
+.amber-line {
+  width: 22px; /* Fixed bar width */
+  height: 2px; /* Thin line thickness */
+  background-color: var(--rustic-amber); /* Warm amber color */
+  flex-shrink: 0; /* Prevents bar from shrinking */
+}
+
+/* Guiding motto text */
+.spotlight-motto {
+  font-family: var(--font-serif); /* Rustic italic serif */
+  font-style: italic; /* Italicized quote style */
+  font-size: 1.05rem; /* Slightly larger quote size */
+  color: #e2e8f0; /* Bright silver-white text */
+}
+
+/* Four-column responsive grid for the step-by-step cards */
+.steps-grid {
+  display: grid; /* Activates CSS Grid */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* Automatically adapts columns to screen width */
+  gap: 1.5rem; /* Spacing between step cards */
+}
+
+/* Individual step-by-step card styling */
+.step-card {
+  background: var(--bg-card); /* Translucent midnight-blue card background */
+  border: 1px solid var(--border-subtle); /* Subtle glass border */
+  border-radius: 12px; /* Rounded card corners */
+  padding: 1.75rem; /* Inner card padding */
+  transition: transform 0.25s ease, border-color 0.25s ease; /* Smooth hover transition */
+}
+
+/* Interactive lift and cyan border highlight on card hover */
+.step-card:hover {
+  transform: translateY(-4px); /* Lifts card upward slightly */
+  border-color: var(--border-accent); /* Highlights border in electric blue */
+}
+
+/* Large monospace step number */
+.step-num {
+  display: inline-block; /* Allows bottom margin */
+  font-family: var(--font-mono); /* Technical monospace numerals */
+  font-size: 0.85rem; /* Crisp numeral size */
+  color: var(--blue-electric); /* Cyan highlight */
+  background: rgba(56, 189, 248, 0.1); /* Subtle cyan pill backdrop */
+  padding: 0.25rem 0.6rem; /* Inner pill padding */
+  border-radius: 6px; /* Rounded badge corners */
+  margin-bottom: 1rem; /* Space below number */
+}
+
+/* Step card title */
+.step-card h3 {
+  font-family: var(--font-serif); /* Rustic serif heading */
+  font-size: 1.4rem; /* Clear subheading size */
+  margin-bottom: 0.6rem; /* Space below heading */
+}
+
+/* Step card description text */
+.step-card p {
+  color: var(--text-muted); /* Slate secondary text */
+  font-size: 0.94rem; /* Clean body font size */
+}
+
+/* Two-column layout for reflection generator and contact form */
+.connect-grid {
+  display: grid; /* Activates CSS Grid */
+  grid-template-columns: 1fr 1fr; /* Two equal-width columns */
+  gap: 2.5rem; /* Space between columns */
+  align-items: start; /* Aligns top edges */
+}
+
+/* Card containers for reflection box and contact form */
+.spark-box, .contact-card {
+  background: var(--bg-card); /* Translucent midnight-blue surface */
+  border: 1px solid var(--border-subtle); /* Hairline border */
+  border-radius: 14px; /* Smooth rounded corners */
+  padding: 2.25rem; /* Generous inner spacing */
+}
+
+/* Headings inside reflection and contact cards */
+.spark-box h2, .contact-card h2 {
+  font-family: var(--font-serif); /* Rustic serif heading */
+  font-size: 1.85rem; /* Prominent card title size */
+  margin-bottom: 0.6rem; /* Space below heading */
+}
+
+/* Intro text inside daily reflection card */
+.spark-intro {
+  color: var(--text-muted); /* Slate secondary text */
+  margin-bottom: 1.5rem; /* Space before quote box */
+}
+
+/* Highlighted quote box inside reflection generator */
+.spark-display {
+  background: rgba(4, 7, 13, 0.75); /* Deep black inner panel */
+  border-left: 3px solid var(--blue-electric); /* Electric cyan accent stripe */
+  padding: 1.35rem; /* Inner quote padding */
+  border-radius: 8px; /* Rounded corners */
+  font-family: var(--font-serif); /* Editorial serif quote font */
+  font-size: 1.3rem; /* Expressive quote size */
+  font-style: italic; /* Italicized quote text */
+  color: var(--rustic-parchment); /* Warm parchment color */
+  margin-bottom: 1.5rem; /* Space before draw button */
+  min-height: 6.2rem; /* Prevents layout jump when switching quotes */
+  display: flex; /* Centers quote vertically */
+  align-items: center; /* Vertically aligns quote text */
+}
+
+/* Form field spacing wrapper */
+.form-group {
+  margin-bottom: 1.15rem; /* Space between form inputs */
+}
+
+/* Form label styling */
+.form-group label {
+  display: block; /* Places label above input */
+  font-size: 0.86rem; /* Crisp label size */
+  font-weight: 500; /* Medium label weight */
+  color: #cbd5e1; /* Light slate label color */
+  margin-bottom: 0.4rem; /* Space between label and input */
+}
+
+/* Text inputs, dropdowns, and textareas */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; /* Spans full width of form card */
+  background: rgba(4, 7, 13, 0.85); /* Deep obsidian input background */
+  border: 1px solid var(--border-subtle); /* Subtle border */
+  border-radius: 8px; /* Rounded input corners */
+  padding: 0.75rem 0.95rem; /* Comfortable inner input padding */
+  color: var(--rustic-parchment); /* Parchment input text */
+  font-family: var(--font-sans); /* Clean sans-serif input font */
+  font-size: 0.95rem; /* Readable input size */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Smooth focus transition */
+}
+
+/* Glowing cyan focus ring on form inputs */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none; /* Removes default browser outline */
+  border-color: var(--blue-electric); /* Highlights border in cyan */
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); /* Soft outer focus halo */
+}
+
+/* Form confirmation feedback message */
+.form-feedback {
+  margin-top: 0.9rem; /* Space above confirmation text */
+  font-size: 0.9rem; /* Clean feedback text size */
+  color: var(--blue-electric); /* Cyan confirmation color */
+  min-height: 1.4rem; /* Reserves space to avoid layout shift */
+}
+
+/* Footer styling */
+.site-footer {
+  border-top: 1px solid var(--border-subtle); /* Top divider line */
+  padding: 2rem 0; /* Vertical footer padding */
+  background: rgba(4, 7, 13, 0.92); /* Deep black footer background */
+}
+
+/* Flex container aligning footer text */
+.footer-inner {
+  display: flex; /* Horizontal layout */
+  justify-content: space-between; /* Pushes elements to opposite edges */
+  align-items: center; /* Vertically centers items */
+  flex-wrap: wrap; /* Wraps cleanly on small screens */
+  gap: 1rem; /* Spacing when wrapped */
+  color: var(--text-muted); /* Muted slate footer text */
+  font-size: 0.9rem; /* Footer font size */
+}
+
+/* Responsive adjustments for tablets and mobile screens */
+@media (max-width: 860px) {
+  .hero-grid,
+  .manifesto-layout,
+  .connect-grid {
+    grid-template-columns: 1fr; /* Stacks two-column layouts into a single column */
+  }
+
+  .hero-section {
+    padding: 3.5rem 0 3rem; /* Reduces hero padding on smaller screens */
+  }
+
+  .nav-links {
+    gap: 1.15rem; /* Tightens navigation link spacing on mobile */
+  }
+}
