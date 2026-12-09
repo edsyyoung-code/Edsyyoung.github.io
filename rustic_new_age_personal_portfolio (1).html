@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grounded & Forward — Personal Philosophy</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Rustic/Editorial Serif) & Plus Jakarta Sans (New Age/Clean Geometric Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#04070d',
+                        midnight: '#091122',
+                        slateDark: '#0f172a',
+                        electric: '#2563eb',
+                        celestial: '#38bdf8',
+                        lantern: '#d97706',
+                        warmSand: '#e2d9c8',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 48s linear infinite',
+                        'spin-reverse-slow': 'spin-reverse 36s linear infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'spin-reverse': {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.45, transform: 'scale(1)' },
+                            '50%': { opacity: 0.85, transform: 'scale(1.04)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles (CSS) -->
+    <style>
+        :root {
+            --bg-obsidian: #04070d;
+            --bg-midnight: #0a1224;
+            --accent-blue: #38bdf8;
+            --accent-deep-blue: #1d4ed8;
+            --accent-amber: #d97706;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: #e2e8f0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Rustic Organic Grain Texture Overlay */
+        .rustic-grain {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Subtle Topographic / Wood-Ring SVG Pattern Background */
+        .topo-pattern {
+            background-image: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.14) 0%, transparent 60%),
+                              radial-gradient(circle at 85% 35%, rgba(217, 119, 6, 0.06) 0%, transparent 45%);
+        }
+
+        /* New Age Glassmorphism Card with Rustic Hairline Border */
+        .glass-rustic-card {
+            background: linear-gradient(145deg, rgba(13, 22, 42, 0.72) 0%, rgba(6, 10, 20, 0.88) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(226, 217, 200, 0.08);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-rustic-card:hover {
+            border-color: rgba(56, 189, 248, 0.42);
+            box-shadow: 0 24px 55px -12px rgba(29, 78, 216, 0.25), inset 0 1px 0 0 rgba(226, 217, 200, 0.16);
+            transform: translateY(-3px);
+        }
+
+        /* Interactive Highlight Spans in Hero Bio */
+        .bio-highlight {
+            position: relative;
+            cursor: pointer;
+            padding: 0 4px;
+            border-radius: 6px;
+            transition: all 0.25s ease;
+            border-bottom: 1.5px dashed rgba(56, 189, 248, 0.55);
+            color: #f8fafc;
+        }
+
+        .bio-highlight:hover, .bio-highlight.active-trait {
+            background: rgba(37, 99, 235, 0.25);
+            border-bottom-color: #38bdf8;
+            color: #7dd3fc;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04070d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="topo-pattern antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Subtle Rustic Grain Overlay -->
+    <div class="rustic-grain" aria-hidden="true"></div>
+
+    <!-- Ambient Constellation & Ember Particle Canvas -->
+    <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-obsidian/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-3 group">
+                <!-- Rustic Compass + New Age Node Emblem -->
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-950 to-slate-900 border border-sky-400/30 flex items-center justify-center shadow-inner group-hover:border-sky-400/70 transition">
+                    <svg class="w-5 h-5 text-sky-400 group-hover:rotate-45 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <circle cx="12" cy="12" r="9" stroke-dasharray="2 2"/>
+                        <polygon points="12 4 14.5 11.5 12 20 9.5 11.5 12 4" fill="rgba(56,189,248,0.2)"/>
+                        <circle cx="12" cy="12" r="1.5" fill="#d97706" stroke="none"/>
+                    </svg>
+                </div>
+                <span class="font-serif text-xl tracking-wide text-warmSand font-semibold">
+                    True North <span class="text-sky-400 font-sans text-xs uppercase tracking-widest ml-1 font-medium">// Ethos</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+                <a href="#manifesto" class="hover:text-sky-400 transition">Philosophy</a>
+                <a href="#astrolabe" class="hover:text-sky-400 transition">Craft & Vision</a>
+                <a href="#process" class="hover:text-sky-400 transition">Step-by-Step</a>
+                <a href="#connect" class="px-4 py-2 rounded-xl bg-blue-600/20 border border-sky-400/40 text-sky-300 hover:bg-blue-600 hover:text-white transition">
+                    Connect
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-sky-400 hover:bg-slate-900/70" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800/80 bg-obsidian/95 px-4 py-4 space-y-3">
+            <a href="#manifesto" class="block py-2 text-slate-300 hover:text-sky-400">Philosophy</a>
+            <a href="#astrolabe" class="block py-2 text-slate-300 hover:text-sky-400">Craft & Vision</a>
+            <a href="#process" class="block py-2 text-slate-300 hover:text-sky-400">Step-by-Step</a>
+            <a href="#connect" class="block py-2 text-sky-400 font-medium">Connect</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="relative z-10">
+
+        <!-- HERO SECTION: Core Bio & Interactive Trait Explorer -->
+        <section id="manifesto" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-24 md:pb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Interactive Bio Statement -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/30 text-xs tracking-wider uppercase text-amber-300/90 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                        <span>Grounded Curiosity · Deliberate Growth</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-warmSand leading-[1.12] tracking-tight">
+                        Rooted in authenticity, <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-300 italic font-normal">
+                            navigating what’s next.
+                        </span>
+                    </h1>
+
+                    <!-- The Core Paragraph with Interactive Trait Highlights -->
+                    <div class="glass-rustic-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                        <!-- Subtle rustic wood-ring corner SVG accent -->
+                        <svg class="absolute -right-10 -bottom-10 w-44 h-44 text-sky-500/10 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+                            <circle cx="50" cy="50" r="34" stroke="currentColor" stroke-width="0.75"/>
+                            <circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="0.75" stroke-dasharray="1 2"/>
+                        </svg>
+
+                        <p class="text-base sm:text-lg leading-relaxed text-slate-200 font-light">
+                            “I’m a <span class="bio-highlight active-trait" data-trait="curiosity" tabindex="0">curious and thoughtful</span> person who enjoys learning new things and exploring different ideas. I value <span class="bio-highlight" data-trait="communication" tabindex="0">clear communication</span> and like working through challenges <span class="bio-highlight" data-trait="stepbystep" tabindex="0">one step at a time</span>. I’m <span class="bio-highlight" data-trait="dependable" tabindex="0">dependable, open-minded</span>, and always looking for ways to grow. I enjoy <span class="bio-highlight" data-trait="connection" tabindex="0">connecting with others</span> and bringing a positive attitude to what I do. I take pride in doing my best and <span class="bio-highlight" data-trait="authentic" tabindex="0">staying true to myself</span>.”
+                        </p>
+
+                        <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400"></i>
+                                Click any underlined phrase above to inspect that principle
+                            </span>
+                            <div class="flex gap-1.5" id="traitDots">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#process" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-600 hover:to-sky-500 text-white font-medium text-sm shadow-lg shadow-blue-950/60 transition flex items-center gap-2">
+                            <span>See How I Work</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#connect" class="px-6 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/80 hover:border-amber-500/40 text-warmSand font-medium text-sm transition flex items-center gap-2">
+                            <i data-lucide="compass" class="w-4 h-4 text-amber-400"></i>
+                            <span>Start a Conversation</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Dynamic Trait Spotlight Card -->
+                <div class="lg:col-span-5">
+                    <div id="traitSpotlightCard" class="glass-rustic-card rounded-3xl p-7 sm:p-9 border-t-2 border-t-sky-400/50 relative">
+                        <div class="flex items-center justify-between mb-6">
+                            <div id="traitIconBox" class="w-12 h-12 rounded-2xl bg-blue-950/90 border border-sky-400/40 flex items-center justify-center text-sky-400 shadow-lg">
+                                <i data-lucide="telescope" class="w-6 h-6"></i>
+                            </div>
+                            <span id="traitTag" class="text-xs font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">
+                                01 / 06 · Pillar
+                            </span>
+                        </div>
+
+                        <h2 id="traitTitle" class="font-serif text-3xl font-semibold text-warmSand mb-3">
+                            Curious & Thoughtful
+                        </h2>
+
+                        <p id="traitDescription" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            Every meaningful breakthrough begins with an honest question. I enjoy exploring unfamiliar territories, connecting dots across disciplines, and pausing long enough to understand the "why" beneath the surface.
+                        </p>
+
+                        <!-- Rustic-New Age Divider -->
+                        <div class="flex items-center gap-3 my-5">
+                            <div class="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-transparent"></div>
+                            <span class="w-1.5 h-1.5 rotate-45 bg-amber-500/80"></span>
+                            <div class="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-transparent"></div>
+                        </div>
+
+                        <div class="bg-obsidian/70 rounded-xl p-4 border border-slate-800/90">
+                            <div class="text-xs uppercase tracking-wider text-sky-400 font-semibold mb-1">In Practice</div>
+                            <p id="traitPractice" class="text-xs sm:text-sm text-slate-300 italic">
+                                “Asking thoughtful questions before jumping to conclusions, and treating every new idea as a doorway rather than a detour.”
+                            </p>
+                        </div>
+
+                        <!-- Prev / Next Trait Controls -->
+                        <div class="mt-6 flex items-center justify-between">
+                            <button id="prevTraitBtn" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-slate-300 hover:text-sky-400 transition" aria-label="Previous Trait">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                            </button>
+                            <span class="text-xs text-slate-400 font-medium">Explore all 6 core traits</span>
+                            <button id="nextTraitBtn" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-slate-300 hover:text-sky-400 transition" aria-label="Next Trait">
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: Rustic Meets New Age Visual Centerpiece (The Celestial Astrolabe) -->
+        <section id="astrolabe" class="py-20 border-y border-slate-800/60 bg-gradient-to-b from-obsidian via-midnight/60 to-obsidian relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Interactive Custom SVG Astrolabe / Compass Visualization -->
+                    <div class="lg:col-span-6 flex justify-center reveal-element">
+                        <div class="relative w-full max-w-md aspect-square flex items-center justify-center">
+                            <!-- Warm Lantern + Electric Blue Radial Aura -->
+                            <div class="absolute inset-8 rounded-full bg-blue-600/20 blur-3xl animate-pulse-glow"></div>
+                            <div class="absolute inset-20 rounded-full bg-amber-500/10 blur-2xl"></div>
+
+                            <!-- Intricate Rustic + New Age SVG Illustration -->
+                            <svg id="astrolabeSvg" viewBox="0 0 400 400" class="w-full h-full drop-shadow-[0_0_25px_rgba(56,189,248,0.2)]">
+                                <defs>
+                                    <radialGradient id="slateCore" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#0f172a"/>
+                                        <stop offset="75%" stop-color="#060b16"/>
+                                        <stop offset="100%" stop-color="#03050a"/>
+                                    </radialGradient>
+                                    <linearGradient id="electricRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="50%" stop-color="#1d4ed8"/>
+                                        <stop offset="100%" stop-color="#d97706"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Outer Weathered Timber / Stone Ring -->
+                                <circle cx="200" cy="200" r="188" fill="url(#slateCore)" stroke="#334155" stroke-width="1.5"/>
+                                <circle cx="200" cy="200" r="180" fill="none" stroke="url(#electricRing)" stroke-width="1" stroke-dasharray="6 4" class="origin-center animate-spin-slow"/>
+
+                                <!-- Organic Tree-Ring Contours (Rustic Element) -->
+                                <path d="M200,35 C292,35 365,108 365,200 C365,292 292,365 200,365 C108,365 35,292 35,200 C35,108 108,35 200,35 Z" fill="none" stroke="rgba(226, 217, 200, 0.12)" stroke-width="1"/>
+                                <path d="M200,58 C280,54 344,122 342,200 C340,278 278,346 200,342 C122,338 56,278 58,200 C60,122 120,62 200,58 Z" fill="none" stroke="rgba(217, 119, 6, 0.22)" stroke-width="1" stroke-dasharray="14 6"/>
+
+                                <!-- Futuristic Geometric Constellation Ring (New Age Element) -->
+                                <g class="origin-center animate-spin-reverse-slow">
+                                    <circle cx="200" cy="200" r="122" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.2"/>
+                                    <polygon points="200,78 305,260 95,260" fill="none" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1"/>
+                                    <polygon points="200,322 305,140 95,140" fill="none" stroke="rgba(37, 99, 235, 0.35)" stroke-width="1"/>
+                                    
+                                    <!-- Constellation Nodes -->
+                                    <circle cx="200" cy="78" r="4" fill="#38bdf8"/>
+                                    <circle cx="305" cy="260" r="4" fill="#38bdf8"/>
+                                    <circle cx="95" cy="260" r="4" fill="#38bdf8"/>
+                                    <circle cx="200" cy="322" r="3.5" fill="#d97706"/>
+                                    <circle cx="305" cy="140" r="3.5" fill="#38bdf8"/>
+                                    <circle cx="95" cy="140" r="3.5" fill="#38bdf8"/>
+                                </g>
+
+                                <!-- Compass Rose Needles -->
+                                <g id="compassNeedleGroup" class="origin-center transition-transform duration-700 ease-out">
+                                    <!-- North / South Main Spire -->
+                                    <polygon points="200,45 214,200 200,355 186,200" fill="rgba(30, 58, 138, 0.45)" stroke="#38bdf8" stroke-width="1.2"/>
+                                    <!-- East / West Cross Spire -->
+                                    <polygon points="45,200 200,188 355,200 200,212" fill="rgba(15, 23, 42, 0.75)" stroke="rgba(226, 217, 200, 0.45)" stroke-width="1"/>
+                                    <!-- North Warm Amber Tip -->
+                                    <polygon points="200,45 208,135 200,125 192,135" fill="#d97706"/>
+                                </g>
+
+                                <!-- Center Core -->
+                                <circle cx="200" cy="200" r="18" fill="#04070d" stroke="#38bdf8" stroke-width="2"/>
+                                <circle cx="200" cy="200" r="6" fill="#d97706"/>
+                            </svg>
+
+                            <!-- Interactive Compass Calibration Control -->
+                            <button id="calibrateBtn" class="absolute bottom-2 px-4 py-1.5 rounded-full bg-obsidian/90 border border-sky-400/40 text-xs text-sky-300 hover:bg-blue-950 hover:border-sky-300 transition shadow-lg flex items-center gap-1.5">
+                                <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <span>Shift Perspective</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: The Duality Narrative -->
+                    <div class="lg:col-span-6 space-y-6 reveal-element">
+                        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">
+                            // Balance & Perspective
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-warmSand leading-tight">
+                            Timeless foundations meet forward-looking curiosity.
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed">
+                            I believe the best way to navigate a fast-changing world is with both feet firmly planted. Like a hand-crafted compass guided by modern star charts, I combine steady, dependable habits with an open mind for new tools, fresh perspectives, and continuous growth.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-5 rounded-2xl bg-slate-900/60 border border-amber-500/20">
+                                <div class="flex items-center gap-2.5 text-amber-300 font-serif text-xl font-semibold mb-2">
+                                    <i data-lucide="anchor" class="w-5 h-5"></i>
+                                    <span>The Grounded Side</span>
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Dependability, clear communication, patience, and staying true to core values no matter the pressure.
+                                </p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-slate-900/60 border border-sky-400/25">
+                                <div class="flex items-center gap-2.5 text-sky-300 font-serif text-xl font-semibold mb-2">
+                                    <i data-lucide="orbit" class="w-5 h-5"></i>
+                                    <span>The New Age Side</span>
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Intellectual curiosity, creative exploration, adaptability, and enthusiasm for learning what’s possible.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Interactive "One Step at a Time" Challenge Solver -->
+        <section id="process" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal-element">
+                <span class="text-xs font-mono uppercase tracking-widest text-amber-400">
+                    // Methodology
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-warmSand mt-2 mb-4">
+                    Working Through Challenges, One Step at a Time
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    Big goals and unfamiliar problems don’t need to be overwhelming. Click through each stage below to see how I turn complexity into steady progress.
+                </p>
+            </div>
+
+            <!-- Interactive Stepper Navigation -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-8 reveal-element" id="stepButtonsContainer">
+                <button class="step-tab active text-left p-4 sm:p-5 rounded-2xl border transition-all bg-blue-950/60 border-sky-400 shadow-lg shadow-blue-950/40" data-step="0">
+                    <div class="text-xs font-mono text-sky-400 mb-1">STEP 01</div>
+                    <div class="font-serif text-lg sm:text-xl font-semibold text-warmSand">Listen & Observe</div>
+                </button>
+                <button class="step-tab text-left p-4 sm:p-5 rounded-2xl border transition-all bg-slate-900/50 border-slate-800 hover:border-slate-700" data-step="1">
+                    <div class="text-xs font-mono text-slate-400 mb-1">STEP 02</div>
+                    <div class="font-serif text-lg sm:text-xl font-semibold text-slate-200">Clarify & Align</div>
+                </button>
+                <button class="step-tab text-left p-4 sm:p-5 rounded-2xl border transition-all bg-slate-900/50 border-slate-800 hover:border-slate-700" data-step="2">
+                    <div class="text-xs font-mono text-slate-400 mb-1">STEP 03</div>
+                    <div class="font-serif text-lg sm:text-xl font-semibold text-slate-200">Build Steady Momentum</div>
+                </button>
+                <button class="step-tab text-left p-4 sm:p-5 rounded-2xl border transition-all bg-slate-900/50 border-slate-800 hover:border-slate-700" data-step="3">
+                    <div class="text-xs font-mono text-slate-400 mb-1">STEP 04</div>
+                    <div class="font-serif text-lg sm:text-xl font-semibold text-slate-200">Reflect & Grow</div>
+                </button>
+            </div>
+
+            <!-- Active Step Detail Display -->
+            <div class="glass-rustic-card rounded-3xl p-7 sm:p-10 reveal-element">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-sky-400/30 text-sky-300 text-xs font-medium" id="stepBadge">
+                            Phase 1 · Curiosity in Action
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-warmSand" id="stepHeading">
+                            Start with open-minded curiosity before rushing to fix.
+                        </h3>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base" id="stepBody">
+                            When faced with a new idea or an unexpected obstacle, my first instinct is to step back, gather context, and understand all angles. Being thoughtful early on saves time later and uncovers possibilities that rushed thinking misses.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 bg-obsidian/80 border border-slate-800 rounded-2xl p-6 space-y-3">
+                        <div class="text-xs uppercase tracking-wider text-amber-400 font-semibold flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Core Commitments</span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-300" id="stepChecklist">
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-400 mt-0.5">•</span>
+                                <span>Ask clear, honest questions</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-400 mt-0.5">•</span>
+                                <span>Stay receptive to different perspectives</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-400 mt-0.5">•</span>
+                                <span>Separate noise from what truly matters</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mt-8 pt-6 border-t border-slate-800/80">
+                    <div class="flex justify-between text-xs text-slate-400 mb-2">
+                        <span>Step-by-Step Progression</span>
+                        <span id="stepPercentText">25% Complete</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                        <div id="stepProgressBar" class="h-full bg-gradient-to-r from-amber-500 via-blue-500 to-sky-400 transition-all duration-500 rounded-full" style="width: 25%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Connect & Positive Spark Interactive Section -->
+        <section id="connect" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+            <div class="glass-rustic-card rounded-3xl p-8 sm:p-12 relative overflow-hidden reveal-element">
+                <!-- Decorative Glow -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <div class="lg:col-span-6 space-y-5">
+                        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">
+                            // Connection & Positivity
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-warmSand leading-tight">
+                            Let’s connect, share ideas, or build something meaningful.
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            I enjoy connecting with others and bringing a positive, dependable energy to every conversation. Whether you want to bounce around a new concept or collaborate step by step, drop a quick note below.
+                        </p>
+
+                        <!-- Interactive Positive Perspective Generator -->
+                        <div class="p-4 rounded-2xl bg-obsidian/75 border border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Daily Guiding Note</span>
+                                <button id="newQuoteBtn" class="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1 transition">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    <span>New Thought</span>
+                                </button>
+                            </div>
+                            <p id="guidingQuote" class="font-serif italic text-lg text-warmSand">
+                                “Small, deliberate steps taken with honesty will always outlast hurried leaps.”
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Message Form -->
+                    <div class="lg:col-span-6">
+                        <form id="connectForm" class="space-y-4 bg-obsidian/60 p-6 rounded-2xl border border-slate-800/90">
+                            <div>
+                                <label for="senderName" class="block text-xs uppercase tracking-wider text-slate-400 mb-1.5">Your Name</label>
+                                <input type="text" id="senderName" required placeholder="Alex Rivera" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 transition text-sm">
+                            </div>
+
+                            <div>
+                                <label for="topicSelect" class="block text-xs uppercase tracking-wider text-slate-400 mb-1.5">What would you like to explore?</label>
+                                <select id="topicSelect" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-100 focus:outline-none focus:border-sky-400 transition text-sm">
+                                    <option value="Exploring a new idea">Exploring a new idea</option>
+                                    <option value="Working through a challenge">Working through a challenge</option>
+                                    <option value="Meaningful conversation">Meaningful conversation</option>
+                                    <option value="Collaborating on a project">Collaborating on a project</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="senderMessage" class="block text-xs uppercase tracking-wider text-slate-400 mb-1.5">Message</label>
+                                <textarea id="senderMessage" rows="3" required placeholder="Share a thought, question, or project..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 transition text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-600 hover:to-sky-500 text-white font-medium text-sm shadow-lg shadow-blue-950/60 transition flex items-center justify-center gap-2">
+                                <span>Send Thoughtful Note</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+
+                            <!-- Custom Inline Feedback Banner (No alert()) -->
+                            <div id="formFeedback" class="hidden rounded-xl p-3.5 bg-sky-950/80 border border-sky-400/40 text-sky-200 text-xs sm:text-sm flex items-start gap-2.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span id="formFeedbackText"></span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/70 bg-obsidian py-10 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span class="font-serif text-base text-warmSand">Curious · Dependable · True to Self</span>
+            </div>
+            <p>Crafted with grounded warmth & clear vision.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // ---------------------------------------------------------
+            // 1. INTERACTIVE BIO TRAIT EXPLORER
+            // ---------------------------------------------------------
+            const traitsData = [
+                {
+                    key: 'curiosity',
+                    tag: '01 / 06 · Pillar',
+                    title: 'Curious & Thoughtful',
+                    icon: 'telescope',
+                    description: 'Every meaningful breakthrough begins with an honest question. I enjoy exploring unfamiliar territories, connecting dots across disciplines, and pausing long enough to understand the "why" beneath the surface.',
+                    practice: '“Asking thoughtful questions before jumping to conclusions, and treating every new idea as a doorway rather than a detour.”'
+                },
+                {
+                    key: 'communication',
+                    tag: '02 / 06 · Pillar',
+                    title: 'Clear Communication',
+                    icon: 'message-square-heart',
+                    description: 'Clarity builds trust. Whether sharing a complex concept or listening to someone else’s perspective, I value direct, respectful, and transparent dialogue that leaves everyone aligned.',
+                    practice: '“Translating complicated thoughts into simple, honest language so ideas can move forward without friction.”'
+                },
+                {
+                    key: 'stepbystep',
+                    tag: '03 / 06 · Pillar',
+                    title: 'One Step at a Time',
+                    icon: 'footprints',
+                    description: 'Even the steepest climb becomes manageable when broken into deliberate, steady steps. I approach challenges calmly, focusing on consistent progress rather than rushed shortcuts.',
+                    practice: '“Breaking overwhelming challenges into clear milestones and celebrating steady, reliable momentum.”'
+                },
+                {
+                    key: 'dependable',
+                    tag: '04 / 06 · Pillar',
+                    title: 'Dependable & Open-Minded',
+                    icon: 'shield-check',
+                    description: 'People know they can count on me to follow through on my word—while remaining flexible enough to adapt when better ideas or new information emerge.',
+                    practice: '“Keeping commitments rock-solid while keeping perspectives open to growth and constructive feedback.”'
+                },
+                {
+                    key: 'connection',
+                    tag: '05 / 06 · Pillar',
+                    title: 'Positive Connection',
+                    icon: 'users',
+                    description: 'Great work and great ideas thrive in encouraging environments. I enjoy connecting with others, uplifting the room, and bringing constructive optimism to every endeavor.',
+                    practice: '“Showing up with genuine warmth, active listening, and energy that helps others do their best work too.”'
+                },
+                {
+                    key: 'authentic',
+                    tag: '06 / 06 · Pillar',
+                    title: 'Pride & Authenticity',
+                    icon: 'flame',
+                    description: 'Taking pride in doing my best means caring about the craft even when no one is watching—and staying true to my principles regardless of the trend.',
+                    practice: '“Letting integrity, effort, and authenticity define the standard of everything I put my name on.”'
+                }
+            ];
+
+            let currentTraitIndex = 0;
+            const highlightSpans = document.querySelectorAll('.bio-highlight');
+            const traitDotsContainer = document.getElementById('traitDots');
+            const traitTag = document.getElementById('traitTag');
+            const traitTitle = document.getElementById('traitTitle');
+            const traitDescription = document.getElementById('traitDescription');
+            const traitPractice = document.getElementById('traitPractice');
+            const traitIconBox = document.getElementById('traitIconBox');
+
+            // Create indicator dots
+            traitsData.forEach((trait, idx) => {
+                const dot = document.createElement('button');
+                dot.className = `w-2 h-2 rounded-full transition-all ${idx === 0 ? 'bg-sky-400 w-5' : 'bg-slate-700 hover:bg-slate-500'}`;
+                dot.setAttribute('aria-label', `Select ${trait.title}`);
+                dot.addEventListener('click', () => updateTraitDisplay(idx));
+                traitDotsContainer.appendChild(dot);
+            });
+
+            function updateTraitDisplay(index) {
+                currentTraitIndex = (index + traitsData.length) % traitsData.length;
+                const active = traitsData[currentTraitIndex];
+
+                // Update highlight spans in paragraph
+                highlightSpans.forEach(span => {
+                    if (span.dataset.trait === active.key) {
+                        span.classList.add('active-trait');
+                    } else {
+                        span.classList.remove('active-trait');
+                    }
+                });
+
+                // Update dots
+                Array.from(traitDotsContainer.children).forEach((dot, idx) => {
+                    if (idx === currentTraitIndex) {
+                        dot.className = 'w-5 h-2 rounded-full bg-sky-400 transition-all';
+                    } else {
+                        dot.className = 'w-2 h-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all';
+                    }
+                });
+
+                // Update spotlight card content
+                traitTag.textContent = active.tag;
+                traitTitle.textContent = active.title;
+                traitDescription.textContent = active.description;
+                traitPractice.textContent = active.practice;
+                traitIconBox.innerHTML = `<i data-lucide="${active.icon}" class="w-6 h-6"></i>`;
+                lucide.createIcons();
+            }
+
+            highlightSpans.forEach(span => {
+                span.addEventListener('click', () => {
+                    const idx = traitsData.findIndex(t => t.key === span.dataset.trait);
+                    if (idx !== -1) updateTraitDisplay(idx);
+                });
+                span.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const idx = traitsData.findIndex(t => t.key === span.dataset.trait);
+                        if (idx !== -1) updateTraitDisplay(idx);
+                    }
+                });
+            });
+
+            document.getElementById('prevTraitBtn').addEventListener('click', () => {
+                updateTraitDisplay(currentTraitIndex - 1);
+            });
+
+            document.getElementById('nextTraitBtn').addEventListener('click', () => {
+                updateTraitDisplay(currentTraitIndex + 1);
+            });
+
+            // ---------------------------------------------------------
+            // 2. ASTROLABE COMPASS PERSPECTIVE SHIFTER
+            // ---------------------------------------------------------
+            const compassNeedleGroup = document.getElementById('compassNeedleGroup');
+            const calibrateBtn = document.getElementById('calibrateBtn');
+            let needleAngle = 0;
+
+            calibrateBtn.addEventListener('click', () => {
+                needleAngle += 45;
+                compassNeedleGroup.style.transform = `rotate(${needleAngle}deg)`;
+            });
+
+            // ---------------------------------------------------------
+            // 3. STEP-BY-STEP CHALLENGE SOLVER TABS
+            // ---------------------------------------------------------
+            const stepsData = [
+                {
+                    badge: 'Phase 1 · Curiosity in Action',
+                    heading: 'Start with open-minded curiosity before rushing to fix.',
+                    body: 'When faced with a new idea or an unexpected obstacle, my first instinct is to step back, gather context, and understand all angles. Being thoughtful early on saves time later and uncovers possibilities that rushed thinking misses.',
+                    checklist: [
+                        'Ask clear, honest questions',
+                        'Stay receptive to different perspectives',
+                        'Separate noise from what truly matters'
+                    ],
+                    percent: '25%'
+                },
+                {
+                    badge: 'Phase 2 · Clear Communication',
+                    heading: 'Define the path clearly and align with others.',
+                    body: 'Complex challenges become solvable once they are clearly articulated. I map out the essentials, communicate openly with everyone involved, and establish a straightforward plan that makes sense.',
+                    checklist: [
+                        'Break large problems into smaller milestones',
+                        'Ensure expectations are crystal clear',
+                        'Welcome input with an open mind'
+                    ],
+                    percent: '50%'
+                },
+                {
+                    badge: 'Phase 3 · Dependable Execution',
+                    heading: 'Move forward steadily, one intentional step at a time.',
+                    body: 'Consistency beats intensity. By focusing fully on the immediate step in front of me—and bringing a calm, positive attitude—steady progress compounds into dependable results.',
+                    checklist: [
+                        'Stay focused and dependable on every task',
+                        'Adapt calmly if conditions shift',
+                        'Take pride in doing quality work'
+                    ],
+                    percent: '75%'
+                },
+                {
+                    badge: 'Phase 4 · Continuous Growth',
+                    heading: 'Learn from the journey and stay true to core values.',
+                    body: 'Every completed challenge is an opportunity to grow. I reflect on what worked, carry forward new lessons, and ensure the outcome reflects my best effort and authentic self.',
+                    checklist: [
+                        'Capture lessons learned for future ideas',
+                        'Share credit and appreciation with others',
+                        'Stay grounded in authenticity'
+                    ],
+                    percent: '100%'
+                }
+            ];
+
+            const stepTabs = document.querySelectorAll('.step-tab');
+            const stepBadge = document.getElementById('stepBadge');
+            const stepHeading = document.getElementById('stepHeading');
+            const stepBody = document.getElementById('stepBody');
+            const stepChecklist = document.getElementById('stepChecklist');
+            const stepPercentText = document.getElementById('stepPercentText');
+            const stepProgressBar = document.getElementById('stepProgressBar');
+
+            stepTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const idx = parseInt(tab.dataset.step, 10);
+                    const data = stepsData[idx];
+
+                    stepTabs.forEach(t => {
+                        t.classList.remove('bg-blue-950/60', 'border-sky-400', 'shadow-lg', 'shadow-blue-950/40');
+                        t.classList.add('bg-slate-900/50', 'border-slate-800');
+                    });
+
+                    tab.classList.remove('bg-slate-900/50', 'border-slate-800');
+                    tab.classList.add('bg-blue-950/60', 'border-sky-400', 'shadow-lg', 'shadow-blue-950/40');
+
+                    stepBadge.textContent = data.badge;
+                    stepHeading.textContent = data.heading;
+                    stepBody.textContent = data.body;
+                    stepPercentText.textContent = `${data.percent} Complete`;
+                    stepProgressBar.style.width = data.percent;
+
+                    stepChecklist.innerHTML = data.checklist.map(item => `
+                        <li class="flex items-start gap-2">
+                            <span class="text-sky-400 mt-0.5">•</span>
+                            <span>${item}</span>
+                        </li>
+                    `).join('');
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 4. GUIDING QUOTES & CONNECT FORM FEEDBACK
+            // ---------------------------------------------------------
+            const quotes = [
+                '“Small, deliberate steps taken with honesty will always outlast hurried leaps.”',
+                '“Curiosity opens the door; dependability builds the house.”',
+                '“Clear communication turns a group of individuals into a shared purpose.”',
+                '“Stay grounded in who you are, and stay open to everything you can still learn.”'
+            ];
+            let quoteIdx = 0;
+            const guidingQuote = document.getElementById('guidingQuote');
+            document.getElementById('newQuoteBtn').addEventListener('click', () => {
+                quoteIdx = (quoteIdx + 1) % quotes.length;
+                guidingQuote.textContent = quotes[quoteIdx];
+            });
+
+            const connectForm = document.getElementById('connectForm');
+            const formFeedback = document.getElementById('formFeedback');
+            const formFeedbackText = document.getElementById('formFeedbackText');
+
+            connectForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('senderName').value.trim();
+                const topic = document.getElementById('topicSelect').value;
+
+                formFeedbackText.textContent = `Thank you, ${name}! Your note about "${topic}" has been received. Looking forward to connecting thoughtfully.`;
+                formFeedback.classList.remove('hidden');
+                connectForm.reset();
+            });
+
+            // ---------------------------------------------------------
+            // 5. MOBILE MENU & SCROLL REVEAL
+            // ---------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-element').forEach(el => observer.observe(el));
+
+            // ---------------------------------------------------------
+            // 6. AMBIENT STARLIGHT & WARM EMBER PARTICLE CANVAS
+            // ---------------------------------------------------------
+            const canvas = document.getElementById('ambientCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function initParticles() {
+                particles = [];
+                const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 24000));
+                for (let i = 0; i < count; i++) {
+                    const isAmber = Math.random() < 0.22; // Subtle rustic ember accents among celestial blue stars
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: Math.random() * 1.6 + 0.5,
+                        vx: (Math.random() - 0.5) * 0.22,
+                        vy: (Math.random() - 0.5) * 0.22,
+                        color: isAmber ? 'rgba(217, 119, 6, 0.45)' : 'rgba(56, 189, 248, 0.4)'
+                    });
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.y > canvas.height) p.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    // Connect nearby celestial particles subtly
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 125) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(37, 99, 235, ${0.12 * (1 - dist / 125)})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initParticles();
+            });
+
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
